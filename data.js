@@ -11,9 +11,10 @@ window.ARS_DATA = {
         currentStageEnglish: "QUARTERFINALS"
     },
     tournament: {
-        name: "ARS PLAYOFF CUP",
-        shortName: "APC",
-        status: "quarterfinals",
+        active: false,
+        name: "Немає активного турніру",
+        shortName: "—",
+        status: "inactive",
         targetParticipants: 16,
         groupCount: 0,
         teamsPerGroup: 0,

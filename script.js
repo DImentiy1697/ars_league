@@ -21,12 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
             navHome: "Головна", navTournament: "Турнір", navGroups: "Групи", navPlayoffs: "Плей-оф", navHistory: "Історія", navAbout: "Про лігу", navChampions: "Чемпіони",
             heroDescription: "ARS LEAGUE — це місце, де кожен сезон стає новою історією, а кожен матч має значення.",
             join: "Приєднатись", currentTournament: "Актуальний турнір", currentTournamentLabel: "Поточний турнір",
-            registrationLabel: "Реєстрація", participantsNeeded: "Набір учасників", formatLabel: "Формат", groupsFormat: "6 груп по 4 команди",
-            tournamentLead: "Новий великий турнір ARS LEAGUE. Реєстрація вже відкрита — після набору 24 учасників відбудеться жеребкування шести груп.",
-            registrationOpen: "РЕЄСТРАЦІЯ ВІДКРИТА", registrationInProgress: "Триває набір учасників",
-            registrationDescription: "ARS CHAMPIONS LEAGUE розрахована на 24 учасники. Після завершення реєстрації команди будуть розподілені на 6 груп по 4.",
+            registrationLabel: "Статус", participantsNeeded: "Зараз турнірів немає", formatLabel: "Формат", groupsFormat: "Буде оголошено",
+            tournamentLead: "Наразі в ARS LEAGUE немає активного турніру. Стеж за анонсами — інформацію про наступний сезон опублікуємо в Telegram.",
+            registrationOpen: "НЕМАЄ АКТИВНОГО ТУРНІРУ", registrationInProgress: "Зараз турніри не проводяться",
+            registrationDescription: "Наразі реєстрація на турніри не відкрита. Новий турнір буде анонсовано окремо.",
             nameLabel: "Назва", deadlineLabel: "Дедлайн", registerButton: "Зареєструватись", viewGroups: "Переглянути групи",
-            registrationStatus: "Статус реєстрації", registrationSidebar: "Місця заповнюються. Коли буде набрано 24 учасники, реєстрація закриється і сайт перейде до групового етапу.",
+            registrationStatus: "Статус ліги", registrationSidebar: "ARS LEAGUE наразі між сезонами. Слідкуй за новинами, щоб не пропустити старт наступного турніру.",
             filledSlots: "Заповнено місць", participantsLabel: "Учасників", groupsLabel: "Груп", teamsPerGroup: "Команд у групі", statusLabel: "Статус", registration: "РЕЄСТРАЦІЯ",
             registeredLabel: "REGISTERED", registeredParticipants: "Зареєстровані учасники", registrationListEmpty: "Список буде поповнюватися в міру реєстрації учасників.",
             groupsTitle: "6 груп × 4 команди", groupsDescription: "Групи A–F будуть сформовані після завершення реєстрації та офіційного жеребкування.",
@@ -44,12 +44,12 @@ document.addEventListener("DOMContentLoaded", () => {
             navHome: "Главная", navTournament: "Турнир", navGroups: "Группы", navPlayoffs: "Плей-офф", navHistory: "История", navAbout: "О лиге", navChampions: "Чемпионы",
             heroDescription: "ARS LEAGUE — это место, где каждый сезон становится новой историей, а каждый матч имеет значение.",
             join: "Присоединиться", currentTournament: "Актуальный турнир", currentTournamentLabel: "Текущий турнир",
-            registrationLabel: "Регистрация", participantsNeeded: "Набор участников", formatLabel: "Формат", groupsFormat: "6 групп по 4 команды",
-            tournamentLead: "Новый большой турнир ARS LEAGUE. Регистрация уже открыта — после набора 24 участников состоится жеребьёвка шести групп.",
-            registrationOpen: "РЕГИСТРАЦИЯ ОТКРЫТА", registrationInProgress: "Идёт набор участников",
-            registrationDescription: "ARS CHAMPIONS LEAGUE рассчитана на 24 участника. После завершения регистрации команды будут распределены на 6 групп по 4.",
+            registrationLabel: "Статус", participantsNeeded: "Сейчас турниров нет", formatLabel: "Формат", groupsFormat: "Будет объявлен",
+            tournamentLead: "Сейчас в ARS LEAGUE нет активного турнира. Следи за анонсами — информацию о следующем сезоне опубликуем в Telegram.",
+            registrationOpen: "НЕТ АКТИВНОГО ТУРНИРА", registrationInProgress: "Сейчас турниры не проводятся",
+            registrationDescription: "Сейчас регистрация на турниры не открыта. Новый турнир будет анонсирован отдельно.",
             nameLabel: "Название", deadlineLabel: "Дедлайн", registerButton: "Зарегистрироваться", viewGroups: "Посмотреть группы",
-            registrationStatus: "Статус регистрации", registrationSidebar: "Места заполняются. Когда будет набрано 24 участника, регистрация закроется и сайт перейдёт к групповому этапу.",
+            registrationStatus: "Статус лиги", registrationSidebar: "ARS LEAGUE сейчас между сезонами. Следи за новостями, чтобы не пропустить старт следующего турнира.",
             filledSlots: "Заполнено мест", participantsLabel: "Участников", groupsLabel: "Групп", teamsPerGroup: "Команд в группе", statusLabel: "Статус", registration: "РЕГИСТРАЦИЯ",
             registeredLabel: "REGISTERED", registeredParticipants: "Зарегистрированные участники", registrationListEmpty: "Список будет пополняться по мере регистрации участников.",
             groupsTitle: "6 групп × 4 команды", groupsDescription: "Группы A–F будут сформированы после завершения регистрации и официальной жеребьёвки.",
@@ -95,6 +95,39 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderTournament() {
+        if (data.tournament.active === false) {
+            const title = "Немає активного турніру";
+            $$(".current-tournament-title").forEach((el) => el.textContent = title);
+            const code = $(".stat-tournament-code");
+            const name = $(".stat-tournament-name");
+            const reg = $(".stat-registration");
+            const groups = $(".stat-groups");
+            const stage = $(".current-stage");
+            if (code) code.textContent = "—";
+            if (name) name.textContent = title;
+            if (reg) reg.textContent = "—";
+            if (groups) groups.textContent = "—";
+            if (stage) stage.textContent = "OFF-SEASON";
+            const badge = $(".live-badge");
+            if (badge) badge.textContent = t("registrationOpen");
+            const cardTitle = $(".tournament-card h3");
+            if (cardTitle) cardTitle.textContent = t("registrationInProgress");
+            const description = $(".tournament-card > p");
+            if (description) description.textContent = t("registrationDescription");
+            const buttons = $(".tournament-buttons");
+            if (buttons) buttons.style.display = "none";
+            const deadline = $(".registration-deadline");
+            if (deadline) deadline.textContent = t("announcedSoon");
+            const count = $(".registration-count");
+            if (count) count.textContent = "—";
+            const progress = $(".registration-progress");
+            if (progress) progress.style.width = "0%";
+            const grid = $(".participants-grid");
+            if (grid) grid.innerHTML = "";
+            const empty = $(".empty-registration");
+            if (empty) { empty.textContent = t("registrationDescription"); empty.style.display = "block"; }
+            return;
+        }
         const current = data.participants.length;
         const target = data.tournament.targetParticipants;
         const percentage = target > 0 ? Math.min(100, Math.round((current / target) * 100)) : 0;
